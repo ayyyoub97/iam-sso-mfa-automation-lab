@@ -1,0 +1,110 @@
+config system global
+    set hostname "FortiGate-Lab"
+    set timezone 04
+end
+
+config system ntp
+    set status enable
+    set type fortiguard
+    set syncinterval 60
+end
+
+config system interface
+    edit "port1"
+        set vdom "root"
+        set mode static
+        set ip 192.168.1.2 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "Vers_R2_Core"
+    next
+    edit "port2"
+        set vdom "root"
+        set mode static
+        set ip 192.168.127.1 255.255.255.0
+        set allowaccess ping https ssh http
+        set type physical
+        set alias "Vers_WinServer"
+    next
+    edit "port3"
+        set vdom "root"
+        set mode static
+        set ip 192.168.254.130 255.255.255.0
+        set allowaccess ping https ssh
+        set type physical
+        set alias "Internet_NAT"
+    next
+    edit "port4"
+        set vdom "root"
+        set mode static
+        set ip 192.168.128.1 255.255.255.0
+        set allowaccess ping
+        set type physical
+        set alias "Zone_ServeurWeb_IIS"
+    next
+end
+
+config system dns
+    set primary 8.8.8.8
+    set secondary 1.1.1.1
+end
+
+config router static
+    edit 1
+        set dst 0.0.0.0 0.0.0.0
+        set gateway 192.168.254.2
+        set device "port3"
+    next
+    edit 2
+        set dst 10.0.0.0 255.255.0.0
+        set gateway 192.168.1.1
+        set device "port1"
+    next
+    edit 3
+        set dst 172.16.0.0 255.255.0.0
+        set gateway 192.168.1.1
+        set device "port1"
+    next
+end
+
+config firewall addrgrp
+    edit "BLACK_LIST"
+        set comment "Liste dynamique des IPs bloquees par le script Python"
+    next
+end
+
+config user radius
+    edit "RADIUS_Windows_Server"
+        set server "192.168.127.2"
+        set secret "<RADIUS_SHARED_SECRET>"
+        set nas-ip 192.168.127.1
+        set port 18120
+        set timeout 60
+    next
+end
+
+config user group
+    edit "super-admin"
+        set member "RADIUS_Windows_Server"
+    next
+    edit "monitors"
+        set member "RADIUS_Windows_Server"
+    next
+end
+
+config system admin
+    edit "Duo_Wildcard_Admin"
+        set remote-auth enable
+        set accprofile "super_admin"
+        set vdom "root"
+        set wildcard enable
+        set remote-group "super-admin"
+    next
+    edit "Duo_Wildcard_Monitor"
+        set remote-auth enable
+        set accprofile "super_admin_readonly"
+        set vdom "root"
+        set wildcard enable
+        set remote-group "monitors"
+    next
+end
