@@ -1,0 +1,11 @@
+# Environment & secrets
+.env
+config.json
+
+# Virtual environment & Python cache
+venv/
+__pycache__/
+*.pyc
+
+# Logs
+*.log
