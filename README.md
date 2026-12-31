@@ -88,7 +88,7 @@ En complément du lab réseau, l'outil **`RADIUS Deployment Automation Tool`** c
 | :---: | :---: |
 | [docs/radius_automation_gui.png] | [docs/radius_automation_log.png] |
 
----
+--- 
 
 ## 6. Défense active automatisée (Closed-Loop Brute-Force Defense)
 
