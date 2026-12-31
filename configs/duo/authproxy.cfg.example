@@ -1,0 +1,15 @@
+[ad_client]
+host=192.168.127.2
+service_account_username=<AD_SERVICE_ACCOUNT>
+service_account_password=<AD_SERVICE_PASSWORD>
+search_dn=dc=<domain>,dc=<tld>
+
+[radius_server_auto]
+ikey=<DUO_INTEGRATION_KEY>
+skey=<DUO_SECRET_KEY>
+api_host=api-XXXXXXXX.duosecurity.com
+radius_ip_1=192.168.127.1
+radius_secret_1=<RADIUS_SHARED_SECRET>
+failmode=safe
+client=ad_client
+port=18120
